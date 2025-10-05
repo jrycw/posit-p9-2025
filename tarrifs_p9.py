@@ -3,9 +3,7 @@ import marimo
 __generated_with = "0.16.5"
 app = marimo.App(width="medium")
 
-
-@app.cell
-def _():
+with app.setup:
     import marimo as mo
     import polars as pl
     from matplotlib.figure import Figure
@@ -25,29 +23,10 @@ def _():
         theme_void,
         watermark,
     )
-    return (
-        Figure,
-        aes,
-        element_blank,
-        element_rect,
-        element_text,
-        geom_segment,
-        geom_text,
-        ggplot,
-        mo,
-        pl,
-        position_nudge,
-        scale_color_identity,
-        scale_size_identity,
-        scale_y_discrete,
-        theme,
-        theme_void,
-        watermark,
-    )
 
 
 @app.cell
-def _(mo):
+def _():
     mo.md(r"""## Preparations""")
     return
 
@@ -191,13 +170,13 @@ def _():
 
 
 @app.cell
-def _(mo):
+def _():
     mo.md(r"""## Main DataFrame""")
     return
 
 
 @app.cell
-def _(country, data, light_blue, pl, white):
+def _(country, data, light_blue, white):
     def tweak_df() -> pl.DataFrame:
         return (
             pl.DataFrame(data)
@@ -217,13 +196,13 @@ def _(country, data, light_blue, pl, white):
 
 
 @app.cell
-def _(mo):
+def _():
     mo.md(r"""## Textdata DataFrame""")
     return
 
 
 @app.cell
-def _(fontname_georgia, gold, pl, white):
+def _(fontname_georgia, gold, white):
     def get_textdata_df(x_ref: float = 0.0, y_ref: float = 0.0) -> pl.DataFrame:
         title_fontsize = 16
         title_fontweight = "bold"
@@ -320,28 +299,19 @@ def _(fontname_georgia, gold, pl, white):
 
 
 @app.cell
-def _(mo):
+def _():
     mo.md(r"""## Plot function""")
     return
 
 
 @app.cell
 def _(
-    aes,
     country,
     df,
-    geom_segment,
-    geom_text,
-    ggplot,
     logo_filename,
-    position_nudge,
     reciprocal_tariffs,
-    scale_color_identity,
-    scale_size_identity,
-    scale_y_discrete,
     tariffs_charged,
     textdata_df,
-    watermark,
     x_col1_end,
     x_col1_start,
     x_col1_text,
@@ -415,27 +385,18 @@ def _(
             # logo
             + watermark(logo_filename, 100, 2235)
         )
+
     return (plot_g,)
 
 
 @app.cell
-def _(mo):
+def _():
     mo.md(r"""## Theme""")
     return
 
 
 @app.cell
-def _(
-    Figure,
-    dark_navy_blue,
-    element_blank,
-    element_rect,
-    element_text,
-    fontname_roboto,
-    ggplot,
-    theme,
-    theme_void,
-):
+def _(dark_navy_blue, fontname_roboto):
     def themify(p: ggplot) -> Figure:
         return (
             p
@@ -453,11 +414,12 @@ def _(
                 figure_size=(6, 8),
             )
         ).draw(show=False)
+
     return (themify,)
 
 
 @app.cell
-def _(mo):
+def _():
     mo.md(r"""## Draw""")
     return
 
